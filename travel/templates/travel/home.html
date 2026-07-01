@@ -1,0 +1,70 @@
+{% extends "travel/base.html" %}
+
+{% block content %}
+
+<div class="text-center">
+
+    <h1 class="display-4">
+        外国人向け日本観光支援Webシステム
+    </h1>
+
+    <p class="lead">
+        生成AIがあなたに最適な旅行プランを提案します。
+    </p>
+
+    <button class="btn btn-primary btn-lg">
+        AI旅行プランを作成
+    </button>
+
+</div>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        人気観光地
+    </h2>
+
+    <div class="row">
+
+        {% for spot in spots %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body">
+
+                    <h3>{{ spot.name }}</h3>
+
+                    <p>
+                        <strong>都道府県：</strong>
+                        {{ spot.prefecture }}
+                    </p>
+
+                    <p>
+                        <strong>カテゴリ：</strong>
+                        {{ spot.category }}
+                    </p>
+
+                    <p>
+                        {{ spot.description }}
+                    </p>
+
+<a href="{% url 'spot_detail' spot.id %}"
+   class="btn btn-primary">
+    詳しく見る
+</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

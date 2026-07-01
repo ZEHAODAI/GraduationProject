@@ -1,0 +1,27 @@
+{% extends "travel/base.html" %}
+
+{% block content %}
+
+<h1>{{ spot.name }}</h1>
+
+<hr>
+
+<p>
+    <strong>都道府県：</strong>
+    {{ spot.prefecture }}
+</p>
+
+<p>
+    <strong>カテゴリ：</strong>
+    {{ spot.category }}
+</p>
+
+<p>
+    {{ spot.description }}
+</p>
+
+<a href="/" class="btn btn-secondary">
+    ← 一覧へ戻る
+</a>
+
+{% endblock %}
