@@ -24,6 +24,31 @@
         人気観光地
     </h2>
 
+    <form method="get" class="mb-4">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="q"
+                   class="form-control"
+                   placeholder="観光地名・都道府県・カテゴリで検索"
+                   value="{{ query|default:'' }}">
+
+            <button class="btn btn-primary"
+                    type="submit">
+                検索
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if query %}
+    <p class="text-muted">
+        「{{ query }}」の検索結果
+    </p>
+    {% endif %}
+
     <div class="row">
 
         {% for spot in spots %}
@@ -64,6 +89,16 @@
 
                 </div>
 
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-warning text-center">
+                該当する観光地が見つかりませんでした。
             </div>
 
         </div>
