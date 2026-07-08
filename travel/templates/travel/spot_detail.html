@@ -2,7 +2,15 @@
 
 {% block content %}
 
-<h1>{{ spot.name }}</h1>
+<h1 class="mb-4">
+    {{ spot.name }}
+</h1>
+
+{% if spot.image %}
+<img src="{{ spot.image.url }}"
+     class="img-fluid rounded shadow mb-4"
+     alt="{{ spot.name }}">
+{% endif %}
 
 <hr>
 

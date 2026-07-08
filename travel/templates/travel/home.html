@@ -32,6 +32,13 @@
 
             <div class="card shadow h-100">
 
+                {% if spot.image %}
+                <img src="{{ spot.image.url }}"
+                     class="card-img-top"
+                     alt="{{ spot.name }}"
+                     style="height: 220px; object-fit: cover;">
+                {% endif %}
+
                 <div class="card-body">
 
                     <h3>{{ spot.name }}</h3>
@@ -50,10 +57,10 @@
                         {{ spot.description }}
                     </p>
 
-<a href="{% url 'spot_detail' spot.id %}"
-   class="btn btn-primary">
-    詳しく見る
-</a>
+                    <a href="{% url 'spot_detail' spot.id %}"
+                       class="btn btn-primary">
+                        詳しく見る
+                    </a>
 
                 </div>
 
